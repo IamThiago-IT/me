@@ -3,6 +3,7 @@
 import { MetadataSetter } from "@/components/MetadataSetter";
 import { useI18n } from "@/lib/i18n";
 import { Loader2 } from "lucide-react";
+import Link from "next/link";
 import type React from "react";
 import { useState, useTransition } from "react";
 import { subscribeNewsletter } from "../Actions/newsletterActions";
@@ -16,6 +17,8 @@ declare global {
 export default function Newsletter() {
 	const { t } = useI18n();
 	const [email, setEmail] = useState("");
+	const [website, setWebsite] = useState(""); // honeypot
+	const [privacyConsent, setPrivacyConsent] = useState(false);
 	const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 	const [isPending, startTransition] = useTransition();
 
@@ -25,12 +28,16 @@ export default function Newsletter() {
 
 		const formData = new FormData();
 		formData.append("email", email);
+		formData.append("website", website);
+		if (privacyConsent) formData.append("privacyConsent", "true");
 
 		startTransition(async () => {
 			try {
 				await subscribeNewsletter(formData);
 				setStatus("success");
 				setEmail("");
+				setWebsite("");
+				setPrivacyConsent(false);
 
 				window.gtag?.("event", "newsletter_signup", {
 					event_category: "lead",
@@ -53,7 +60,11 @@ export default function Newsletter() {
 						Inscrição realizada com sucesso!
 					</div>
 				) : (
-					<form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+					<form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-left">
+						<div className="hidden" aria-hidden="true">
+							<label htmlFor="website">Website</label>
+							<input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+						</div>
 						<input
 							name="email"
 							type="email"
@@ -63,6 +74,22 @@ export default function Newsletter() {
 							className="w-full border p-2 sm:p-3 rounded text-sm dark:bg-gray-800 dark:border-gray-700"
 							required
 						/>
+						<label className="flex items-start gap-3 text-xs sm:text-sm">
+							<input
+								type="checkbox"
+								required
+								checked={privacyConsent}
+								onChange={(e) => setPrivacyConsent(e.target.checked)}
+								className="mt-0.5 h-4 w-4 rounded border-input"
+							/>
+							<span className="text-muted-foreground">
+								Concordo em receber comunicações por e-mail e com o tratamento dos meus dados conforme a{" "}
+								<Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">Política de Privacidade</Link>.
+							</span>
+						</label>
+						<p className="text-[11px] sm:text-xs text-muted-foreground">
+							Você pode pedir descadastro/exclusão a qualquer momento pelo canal de privacidade (LGPD, Art. 18).
+						</p>
 						<button
 							type="submit"
 							disabled={isPending}
@@ -78,7 +105,7 @@ export default function Newsletter() {
 							)}
 						</button>
 						{status === "error" && (
-							<p className="text-red-500 text-sm">Erro ao realizar inscrição</p>
+							<p className="text-red-500 text-sm">Erro ao realizar inscrição. Verifique o consentimento e tente novamente.</p>
 						)}
 					</form>
 				)}

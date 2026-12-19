@@ -8,6 +8,7 @@ export { createThemeConfig, resolveTheme } from "./resolver";
 export type {
 	ThemeConfig,
 	ThemeDefinition,
+	ThemeEffect,
 	ThemeHooks,
 	ThemePalette,
 	ThemeResolution,

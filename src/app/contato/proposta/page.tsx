@@ -39,7 +39,9 @@ export default function Proposta() {
 		projectType: "",
 		budget: "",
 		message: "",
+		website: "", // honeypot
 	});
+	const [privacyConsent, setPrivacyConsent] = useState(false);
 
 	const handleChange = (
 		e: React.ChangeEvent<
@@ -58,7 +60,7 @@ export default function Proposta() {
 			const res = await fetch("/api/send-proposal", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(formData),
+				body: JSON.stringify({ ...formData, privacyConsent }),
 			});
 
 			const result = await res.json();
@@ -77,7 +79,9 @@ export default function Proposta() {
 				projectType: "",
 				budget: "",
 				message: "",
+				website: "",
 			});
+			setPrivacyConsent(false);
 
 			window.gtag?.("event", "proposal_submit", {
 				event_category: "conversion",
@@ -254,6 +258,42 @@ export default function Proposta() {
 							placeholder={t.contact.form.messagePlaceholder}
 							className="w-full rounded-lg border border-input bg-background px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm shadow-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-y dark:bg-gray-900 dark:border-gray-700"
 						/>
+					</div>
+
+					{/* Honeypot - não preencher */}
+					<div className="hidden" aria-hidden="true">
+						<label htmlFor="website">Website</label>
+						<input
+							id="website"
+							name="website"
+							type="text"
+							tabIndex={-1}
+							autoComplete="off"
+							value={formData.website}
+							onChange={handleChange}
+						/>
+					</div>
+
+					<div className="space-y-2 rounded-lg border border-border/60 bg-muted/20 p-3 sm:p-4">
+						<label className="flex items-start gap-3 text-xs sm:text-sm">
+							<input
+								type="checkbox"
+								required
+								checked={privacyConsent}
+								onChange={(e) => setPrivacyConsent(e.target.checked)}
+								className="mt-0.5 h-4 w-4 rounded border-input"
+							/>
+							<span className="text-muted-foreground">
+								Concordo com o tratamento dos meus dados para resposta a esta solicitação, conforme a{" "}
+								<Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+									Política de Privacidade
+								</Link>
+								. (LGPD — Art. 7º, V/IX; Art. 18)
+							</span>
+						</label>
+						<p className="text-[11px] sm:text-xs text-muted-foreground">
+							Seus dados (nome, e-mail, mensagem e campos opcionais) serão usados apenas para retorno do contato. Você pode solicitar acesso, correção ou exclusão pelo canal de privacidade.
+						</p>
 					</div>
 
 					{/* Status messages */}

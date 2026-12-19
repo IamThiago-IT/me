@@ -1,35 +1,45 @@
 export const metadata = {
     title: "Currículo / Résumé",
-    description: "Baixe o currículo em português ou inglês (PDF). Coloque os arquivos em /public).",
+    description: "Baixe o currículo em português ou inglês (PDF).",
 }
 
+import { Download } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { getCvFiles } from '../../domain/cv';
 
 export default function Page() {
     const files = getCvFiles();
 
     return (
-        <main className="min-h-screen flex flex-col gap-3 sm:gap-4 items-center justify-center p-4 sm:p-6 md:p-8 font-sans">
-            <h1 className="m-0 text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">Currículo / Résumé</h1>
-            <p className="mt-1 text-xs sm:text-sm md:text-base text-gray-600 dark:text-gray-400">Escolha o idioma • Choose the language</p>
+        <section className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center px-4 py-14 text-center sm:py-20 md:py-28">
+            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">PDF • Currículo • Résumé</p>
+            <h1 className="m-0 text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl [font-family:var(--font-display)]">
+                Currículo / Résumé
+            </h1>
+            <p className="mt-5 max-w-[48ch] text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Escolha o idioma • Choose the language
+            </p>
 
-            <div className="flex gap-2 sm:gap-3 mt-3 sm:mt-4">
+            <div className="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center">
                 {files.map((f) => (
-                    <a
-                        key={f.href}
-                        href={f.href}
-                        download={f.downloadName}
-                        aria-label={f.ariaLabel}
-                        className={f.className}
-                    >
-                        {f.label}
-                    </a>
+                    <Button key={f.href} asChild size="lg" className="h-12 cursor-pointer px-7 text-base">
+                        <a
+                            href={f.href}
+                            download={f.downloadName}
+                            aria-label={f.ariaLabel}
+                        >
+                            <Download className="h-4 w-4" aria-hidden="true" />
+                            {f.label}
+                        </a>
+                    </Button>
                 ))}
             </div>
 
-            <p className="mt-5 text-xs sm:text-sm text-gray-500 dark:text-gray-400 text-center">
-                Coloque os arquivos PDF em /public como <code>cv-ptbr.pdf</code> e <code>cv-en.pdf</code>.
+            <p className="mt-8 max-w-[52ch] text-balance text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                Arquivos PDF em <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-foreground">/public</code> como{' '}
+                <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-foreground">cv-ptbr.pdf</code> e{' '}
+                <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-foreground">cv-en.pdf</code>.
             </p>
-        </main>
+        </section>
     );
 }

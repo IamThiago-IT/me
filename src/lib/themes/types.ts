@@ -1,5 +1,7 @@
 export type ThemeSource = "cookie" | "schedule" | "fallback";
 
+export type ThemeEffect = "snow";
+
 export type ThemeTokenName =
 	| "background"
 	| "foreground"
@@ -54,6 +56,7 @@ export type ThemeDefinition = {
 	label: string;
 	description?: string;
 	schedule?: ThemeSchedule;
+	effect?: ThemeEffect;
 	palette: {
 		light: ThemePalette;
 		dark: ThemePalette;

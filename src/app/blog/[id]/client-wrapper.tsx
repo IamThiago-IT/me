@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { formatDate } from "@/lib/utils"
 import { ChevronLeft, Coins, ExternalLink } from "lucide-react"
 import Markdown from "react-markdown"
+import remarkGfm from "remark-gfm"
 import { BlogLanguageToggle } from "@/components/BlogLanguageToggle"
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { dracula } from "react-syntax-highlighter/dist/esm/styles/prism"
@@ -77,20 +78,24 @@ export function BlogPostClient({ article }: BlogPostClientProps) {
           />
         </div>
 
-        <div className="prose prose-sm sm:prose prose-lg max-w-none">
+        <div className="prose prose-lg max-w-none dark:prose-invert
+          prose-headings:tracking-tight prose-a:text-foreground prose-a:underline-offset-4
+          prose-code:text-foreground prose-pre:bg-muted prose-pre:text-foreground
+          prose-blockquote:not-italic prose-blockquote:border-l-2 prose-blockquote:border-border
+          prose-img:rounded-xl prose-hr:border-border">
           <Markdown
+            remarkPlugins={[remarkGfm]}
             components={{
               code({ node, className, children, ...props }) {
-                const { inline } = arguments[0] as any
                 const match = /language-(\w+)/.exec(className || "")
-                return !inline && match ? (
-                  // @ts-ignore
+                const code = String(children).replace(/\n$/, "")
+                return match ? (
                   <SyntaxHighlighter
                     language={match[1]}
                     style={dracula as unknown as any}
-                    {...props}
+                    PreTag="div"
                   >
-                    {String(children).replace(/\n$/, "")}
+                    {code}
                   </SyntaxHighlighter>
                 ) : (
                   <code className={className} {...props}>

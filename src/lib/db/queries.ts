@@ -1,15 +1,71 @@
 import { prisma } from "./index";
+import { z } from "zod";
+
+function uniqueBy<T>(items: T[], key: (item: T) => string): T[] {
+  const seen = new Set<string>();
+
+  return items.filter((item) => {
+    const value = key(item);
+    if (seen.has(value)) return false;
+    seen.add(value);
+    return true;
+  });
+}
 
 // ─── Timeline ──────────────────────────────────────────────────
+function parseSkills(raw: string): string[] {
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((skill): skill is string => typeof skill === "string");
+  } catch {
+    return [];
+  }
+}
+
+function timelineProjectKey(project: { name: string; link: string }): string {
+  return `${project.name.trim().toLowerCase()}|${project.link.trim().toLowerCase()}`;
+}
+
+function timelineEntryKey(entry: {
+  type: string;
+  title: string;
+  company: string;
+  companyUrl: string;
+  period: string;
+  description: string;
+  skills: string[];
+  projects: { name: string; link: string }[];
+}): string {
+  const skills = entry.skills.map((s) => s.trim().toLowerCase()).sort();
+  const projects = entry.projects.map(timelineProjectKey).sort();
+  return JSON.stringify([
+    entry.type.trim().toLowerCase(),
+    entry.title.trim().toLowerCase(),
+    entry.company.trim().toLowerCase(),
+    entry.companyUrl.trim().toLowerCase(),
+    entry.period.trim().toLowerCase(),
+    entry.description.trim().toLowerCase(),
+    skills,
+    projects,
+  ]);
+}
+
 export async function getTimelineEntries() {
   const entries = await prisma.timelineEntry.findMany({
-    orderBy: { order: "asc" },
+    // Order deterministically so dedup keeps the first occurrence.
+    orderBy: [{ order: "asc" }, { id: "asc" }],
     include: { projects: true },
   });
-  return entries.map((e) => ({
+
+  const parsed = entries.map((e) => ({
     ...e,
-    skills: JSON.parse(e.skills) as string[],
+    skills: uniqueBy(parseSkills(e.skills), (skill) => skill.trim().toLowerCase()),
+    projects: uniqueBy([...e.projects].sort((a, b) => a.id - b.id), timelineProjectKey),
   }));
+
+  // Collapse exact duplicate entries (e.g. seed run more than once).
+  return uniqueBy(parsed, timelineEntryKey);
 }
 
 // ─── Feedbacks ─────────────────────────────────────────────────
@@ -45,34 +101,63 @@ export async function getContractTemplates() {
 
 // ─── Contracts ─────────────────────────────────────────────────
 export async function getContracts() {
-  return prisma.contract.findMany({ orderBy: { createdAt: "desc" } });
+  // Minimização (LGPD Art. 6, III): não expor PII de clientes em listagens públicas.
+  return prisma.contract.findMany({
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      projectName: true,
+      projectDescription: true,
+      value: true,
+      status: true,
+      signedDate: true,
+      contractNumber: true,
+      createdAt: true,
+    },
+  });
 }
 
-export async function createContract(data: {
-  clientName: string;
-  clientDocument: string;
-  clientEmail: string;
-  clientPhone?: string;
-  projectName: string;
-  projectDescription: string;
-  value: string;
-  paymentTerms: string;
-  startDate: string;
-  endDate: string;
-  warranty: string;
-  supportMonths: string;
-}) {
+const createContractSchema = z.object({
+  clientName: z.string().min(1).max(200),
+  clientDocument: z.string().min(11).max(20),
+  clientEmail: z.string().email().max(255),
+  clientPhone: z.string().max(30).optional(),
+  projectName: z.string().min(1).max(200),
+  projectDescription: z.string().min(1).max(5000),
+  value: z.string().min(1).max(100),
+  paymentTerms: z.string().min(1).max(2000),
+  startDate: z.string().min(1).max(30),
+  endDate: z.string().min(1).max(30),
+  warranty: z.string().max(500).default(""),
+  supportMonths: z.string().max(100).default(""),
+});
+
+type CreateContractInput = z.input<typeof createContractSchema>;
+
+export async function createContract(data: CreateContractInput) {
+  const parsed = createContractSchema.parse(data);
   const count = await prisma.contract.count();
   const contractNumber = `CTR-${new Date().getFullYear()}-${String(count + 1).padStart(3, "0")}`;
-  return prisma.contract.create({
+  const created = await prisma.contract.create({
     data: {
-      ...data,
-      clientPhone: data.clientPhone ?? "",
+      ...parsed,
+      clientPhone: parsed.clientPhone ?? "",
       status: "in_progress",
       signedDate: new Date().toISOString().split("T")[0],
       contractNumber,
     },
+    select: {
+      id: true,
+      projectName: true,
+      projectDescription: true,
+      value: true,
+      status: true,
+      signedDate: true,
+      contractNumber: true,
+      createdAt: true,
+    },
   });
+  return created;
 }
 
 // ─── Services (from services schema) ───────────────────────────
@@ -102,21 +187,39 @@ export async function getPaymentMethods() {
 
 // ─── About ─────────────────────────────────────────────────────
 export async function getSkills() {
-  return prisma.skill.findMany({ orderBy: { order: "asc" } });
+  const skills = await prisma.skill.findMany({ orderBy: { order: "asc" } });
+  return uniqueBy(skills, (skill) => skill.name.trim().toLowerCase());
 }
 
 export async function getLanguages() {
-  return prisma.language.findMany({ orderBy: { order: "asc" } });
+  const languages = await prisma.language.findMany({ orderBy: { order: "asc" } });
+  return uniqueBy(languages, (language) => `${language.namePt.trim().toLowerCase()}|${language.nameEn.trim().toLowerCase()}`);
 }
 
 // ─── Certificates ──────────────────────────────────────────────
 export async function getCertificates() {
-  return prisma.certificate.findMany({ orderBy: { order: "asc" } });
+  const certificates = await prisma.certificate.findMany({ orderBy: { order: "asc" } });
+  return uniqueBy(certificates, (certificate) => {
+    const issuedAt = certificate.issuedAt?.toISOString().slice(0, 10) ?? "";
+    return [
+      certificate.title.trim().toLowerCase(),
+      certificate.issuer.trim().toLowerCase(),
+      certificate.credentialUrl?.trim().toLowerCase() ?? "",
+      issuedAt,
+    ].join("|");
+  });
 }
 
 // ─── Cover Letter ──────────────────────────────────────────────
 export async function getCoverLetter() {
   return prisma.coverLetter.findFirst();
+}
+
+// ─── Products ──────────────────────────────────────────────────
+export async function getProducts() {
+  return prisma.product.findMany({
+    orderBy: [{ order: "asc" }, { id: "asc" }],
+  });
 }
 
 // ─── Featured Projects ─────────────────────────────────────────

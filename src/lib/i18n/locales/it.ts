@@ -162,6 +162,16 @@ const it = {
 		sendFeedback: "Invia Recensione",
 	},
 
+	// Products
+	products: {
+		title: "Prodotti",
+		description: "I miei prodotti, con prezzo e dettagli.",
+		empty: "Ancora nessun prodotto.",
+		viewProduct: "Vedi prodotto",
+		loadError: "Impossibile caricare i prodotti.",
+		retry: "Riprova",
+	},
+
 	// Services
 	services: {
 		title: "Servizi",
@@ -310,6 +320,20 @@ const it = {
 		getInTouch: "Contattami",
 	},
 
+	errorPage: {
+		title: "Qualcosa è andato storto",
+		subtitle: "Si è verificato un errore imprevisto",
+		description:
+			"Non preoccuparti — può capitare. Puoi riprovare o tornare in un posto sicuro.",
+		tryAgain: "Riprova",
+		backHome: "Torna alla Home",
+		contact: "Contattami",
+		errorCode: "Codice errore",
+		details: "Dettagli tecnici",
+		persistentHint:
+			"Se il problema persiste, fammelo sapere e ci darò un'occhiata.",
+	},
+
 	// Papers
 	papers: {
 		title: "Articoli Scientifici",
@@ -350,6 +374,14 @@ const it = {
 		setup: "Setup",
 		papers: "Articoli Scientifici",
 		payments: "Pagamenti",
+		products: "Prodotti",
+		events: "Eventi",
+		changelog: "Changelog",
+		certificates: "Certificati",
+		design: "Design",
+		privacy: "Privacy",
+		proposal: "Invia una Proposta",
+		inviteMe: "Invitami a un Evento",
 	},
 
 	// Timeline

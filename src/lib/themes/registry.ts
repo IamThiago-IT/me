@@ -17,13 +17,14 @@ export const themeRegistry: ThemeDefinition[] = [
 	{
 		id: "natal",
 		label: "Natal",
-		description: "Tema sazonal para dezembro.",
+		description: "Tema sazonal para a época de Natal.",
 		schedule: {
-			start: { month: 12, day: 24 },
+			start: { month: 12, day: 1 },
 			end: { month: 12, day: 26 },
 			timeZone: "America/Sao_Paulo",
 			priority: 100,
 		},
+		effect: "snow",
 		palette: {
 			light: createThemePalette(
 				{

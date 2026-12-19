@@ -161,6 +161,16 @@ const en = {
 		sendFeedback: "Send Feedback",
 	},
 
+	// Products
+	products: {
+		title: "Products",
+		description: "My products, with price and details.",
+		empty: "No products yet.",
+		viewProduct: "View product",
+		loadError: "Couldn't load products.",
+		retry: "Try again",
+	},
+
 	// Services
 	services: {
 		title: "Services",
@@ -309,6 +319,20 @@ const en = {
 		getInTouch: "Get in Touch",
 	},
 
+	errorPage: {
+		title: "Something went wrong",
+		subtitle: "An unexpected error occurred",
+		description:
+			"Don't worry — these things happen. You can try again or head back somewhere safe.",
+		tryAgain: "Try again",
+		backHome: "Back to Home",
+		contact: "Get in touch",
+		errorCode: "Error code",
+		details: "Technical details",
+		persistentHint:
+			"If the problem persists, let me know and I'll look into it.",
+	},
+
 	// Papers
 	papers: {
 		title: "Scientific Papers",
@@ -349,6 +373,14 @@ const en = {
 		setup: "Setup",
 		papers: "Papers",
 		payments: "Payments",
+		products: "Products",
+		events: "Events",
+		changelog: "Changelog",
+		certificates: "Certificates",
+		design: "Design",
+		privacy: "Privacy",
+		proposal: "Send a Proposal",
+		inviteMe: "Invite Me to an Event",
 	},
 
 	// Timeline

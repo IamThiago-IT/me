@@ -154,6 +154,16 @@ const ko = {
 		sendFeedback: "후기 보내기",
 	},
 
+	// Products
+	products: {
+		title: "제품",
+		description: "가격과 세부 정보가 포함된 내 제품입니다.",
+		empty: "아직 제품이 없습니다.",
+		viewProduct: "제품 보기",
+		loadError: "제품을 불러오지 못했습니다.",
+		retry: "다시 시도",
+	},
+
 	// Services
 	services: {
 		title: "서비스",
@@ -290,6 +300,20 @@ const ko = {
 		getInTouch: "연락하기",
 	},
 
+	errorPage: {
+		title: "문제가 발생했습니다",
+		subtitle: "예기치 않은 오류가 발생했습니다",
+		description:
+			"걱정하지 마세요. 다시 시도하거나 안전한 페이지로 돌아갈 수 있습니다.",
+		tryAgain: "다시 시도",
+		backHome: "홈으로 돌아가기",
+		contact: "문의하기",
+		errorCode: "오류 코드",
+		details: "기술 세부 정보",
+		persistentHint:
+			"문제가 계속되면 알려 주세요. 확인해 보겠습니다.",
+	},
+
 	// Papers
 	papers: {
 		title: "학술 논문",
@@ -330,6 +354,14 @@ const ko = {
 		setup: "셋업",
 		papers: "논문",
 		payments: "결제",
+		products: "제품",
+		events: "이벤트",
+		changelog: "변경 기록",
+		certificates: "자격증",
+		design: "디자인",
+		privacy: "개인정보 처리방침",
+		proposal: "제안 보내기",
+		inviteMe: "이벤트에 초대하기",
 	},
 
 	// Timeline

@@ -15,10 +15,16 @@ import {
   Gift,
   CreditCard,
   Clock,
-  UserCircle,
   Code,
   Moon,
   Sun,
+  Package,
+  Ticket,
+  Award,
+  Send,
+  ScrollText,
+  Palette,
+  Shield,
 } from "lucide-react"
 
 import {
@@ -74,12 +80,6 @@ export function CommandDialogDemo() {
 
   return (
     <>
-      <p className="text-muted-foreground text-sm">
-        {t.common.press}{" "}
-        <kbd className="bg-muted text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium opacity-100 select-none">
-          <span className="text-xs">{shortcutKey}</span>J
-        </kbd>
-      </p>
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder={t.command.searchPlaceholder} />
         <CommandList>
@@ -98,9 +98,17 @@ export function CommandDialogDemo() {
               <Code />
               <span>{t.command.projects}</span>
             </CommandItem>
+            <CommandItem onSelect={() => navigate("/produtos")}>
+              <Package />
+              <span>{t.command.products}</span>
+            </CommandItem>
             <CommandItem onSelect={() => navigate("/services")}>
               <Briefcase />
               <span>{t.command.services}</span>
+            </CommandItem>
+            <CommandItem onSelect={() => navigate("/event")}>
+              <Ticket />
+              <span>{t.command.events}</span>
             </CommandItem>
             <CommandItem onSelect={() => navigate("/papers")}>
               <FileText />
@@ -127,6 +135,10 @@ export function CommandDialogDemo() {
               <Mail />
               <span>{t.command.coverLetter}</span>
             </CommandItem>
+            <CommandItem onSelect={() => navigate("/about/certificates")}>
+              <Award />
+              <span>{t.command.certificates}</span>
+            </CommandItem>
           </CommandGroup>
 
           <CommandSeparator />
@@ -136,9 +148,17 @@ export function CommandDialogDemo() {
               <Mail />
               <span>{t.command.contact}</span>
             </CommandItem>
+            <CommandItem onSelect={() => navigate("/contato/proposta")}>
+              <Send />
+              <span>{t.command.proposal}</span>
+            </CommandItem>
             <CommandItem onSelect={() => navigate("/agendar")}>
               <Calendar />
               <span>{t.command.schedule}</span>
+            </CommandItem>
+            <CommandItem onSelect={() => navigate("/event/convide-me")}>
+              <Ticket />
+              <span>{t.command.inviteMe}</span>
             </CommandItem>
             <CommandItem onSelect={() => navigate("/feedbacks")}>
               <MessageSquare />
@@ -164,6 +184,18 @@ export function CommandDialogDemo() {
             <CommandItem onSelect={() => navigate("/pagamentos")}>
               <CreditCard />
               <span>{t.command.payments}</span>
+            </CommandItem>
+            <CommandItem onSelect={() => navigate("/changelog")}>
+              <ScrollText />
+              <span>{t.command.changelog}</span>
+            </CommandItem>
+            <CommandItem onSelect={() => navigate("/design")}>
+              <Palette />
+              <span>{t.command.design}</span>
+            </CommandItem>
+            <CommandItem onSelect={() => navigate("/privacy")}>
+              <Shield />
+              <span>{t.command.privacy}</span>
             </CommandItem>
             <CommandItem onSelect={() => navigate("/setup")}>
               <Settings />

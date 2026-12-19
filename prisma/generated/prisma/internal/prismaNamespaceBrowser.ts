@@ -66,6 +66,7 @@ export const ModelName = {
   Skill: 'Skill',
   Language: 'Language',
   CoverLetter: 'CoverLetter',
+  Product: 'Product',
   FeaturedProject: 'FeaturedProject'
 } as const
 
@@ -290,6 +291,20 @@ export const CoverLetterScalarFieldEnum = {
 } as const
 
 export type CoverLetterScalarFieldEnum = (typeof CoverLetterScalarFieldEnum)[keyof typeof CoverLetterScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  imageUrl: 'imageUrl',
+  link: 'link',
+  order: 'order',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
 
 
 export const FeaturedProjectScalarFieldEnum = {

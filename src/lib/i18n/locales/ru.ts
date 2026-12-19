@@ -160,6 +160,16 @@ const ru = {
 		sendFeedback: "Отправить Отзыв",
 	},
 
+	// Products
+	products: {
+		title: "Товары",
+		description: "Мои товары с ценой и подробностями.",
+		empty: "Пока нет товаров.",
+		viewProduct: "Посмотреть товар",
+		loadError: "Не удалось загрузить товары.",
+		retry: "Повторить",
+	},
+
 	// Services
 	services: {
 		title: "Услуги",
@@ -299,6 +309,20 @@ const ru = {
 		getInTouch: "Связаться",
 	},
 
+	errorPage: {
+		title: "Что-то пошло не так",
+		subtitle: "Произошла непредвиденная ошибка",
+		description:
+			"Не волнуйтесь — такое случается. Вы можете попробовать ещё раз или вернуться в безопасное место.",
+		tryAgain: "Попробовать снова",
+		backHome: "На главную",
+		contact: "Связаться со мной",
+		errorCode: "Код ошибки",
+		details: "Технические детали",
+		persistentHint:
+			"Если проблема повторяется, сообщите мне — я разберусь.",
+	},
+
 	// Papers
 	papers: {
 		title: "Научные Статьи",
@@ -339,6 +363,14 @@ const ru = {
 		setup: "Сетап",
 		papers: "Статьи",
 		payments: "Оплата",
+		products: "Товары",
+		events: "События",
+		changelog: "История Изменений",
+		certificates: "Сертификаты",
+		design: "Дизайн",
+		privacy: "Конфиденциальность",
+		proposal: "Отправить Предложение",
+		inviteMe: "Пригласите Меня на Мероприятие",
 	},
 
 	// Timeline

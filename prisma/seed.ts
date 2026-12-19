@@ -7,7 +7,11 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   // ─── Timeline Entries ────────────────────────────────────────
-  const entry1 = await prisma.timelineEntry.create({
+  // Idempotent: clear existing timeline data before re-seeding to avoid duplicates.
+  await prisma.timelineProject.deleteMany({});
+  await prisma.timelineEntry.deleteMany({});
+
+  await prisma.timelineEntry.create({
     data: {
       type: "education",
       title: "Técnico em Informática para Internet",
@@ -139,6 +143,19 @@ async function main() {
     },
   });
 
+  await prisma.timelineEntry.create({
+    data: {
+      type: "experience",
+      title: "Assessor de projetos",
+      company: "Ecomp",
+      companyUrl: "https://ecomp.co",
+      period: "set 2024 - fev 2025",
+      description: "desenvolvedor de produção tecnica",
+      skills: JSON.stringify([]),
+      order: 6,
+    },
+  });
+
   // ─── Feedbacks ───────────────────────────────────────────────
   await prisma.feedback.createMany({
     data: [
@@ -228,6 +245,7 @@ async function main() {
       { namePt: "Português", nameEn: "Portuguese", levelPt: "Nativo", levelEn: "Native", cefr: "C2", order: 0 },
       { nameEn: "English", namePt: "Inglês", levelEn: "Fluent", levelPt: "Fluente", cefr: "C1", order: 1 },
       { nameEn: "Spanish", namePt: "Espanhol", levelEn: "Intermediate", levelPt: "Intermediário", cefr: "B1", order: 2 },
+      { namePt: "Japonês", nameEn: "Japanese", levelPt: "Iniciante", levelEn: "Beginner", cefr: "N5", order: 3 },
     ],
   });
 

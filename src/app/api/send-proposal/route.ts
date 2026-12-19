@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resend } from "@/lib/resend";
+import { logAuditEvent } from "@/lib/security/audit";
+import { assertHuman, checkRateLimit, getClientIpFromHeaders } from "@/lib/security/rate-limit";
 import { z } from "zod";
 
 function escapeHtml(str: string): string {
@@ -20,9 +22,21 @@ const proposalSchema = z.object({
   message: z.string().min(1).max(5000),
   budget: z.string().max(200).optional(),
   projectType: z.string().max(200).optional(),
+  privacyConsent: z.boolean().refine((v) => v === true, { message: "É necessário aceitar a Política de Privacidade para enviar." }),
+  website: z.string().max(0).optional(), // honeypot
 });
 
 export async function POST(request: NextRequest) {
+  const ip = getClientIpFromHeaders(request.headers);
+  const rl = checkRateLimit({ key: `send-proposal:${ip}`, limit: 5, windowMs: 10 * 60 * 1000 });
+  if (!rl.ok) {
+    logAuditEvent({ action: "contact.submit", actor: ip, outcome: "blocked", metadata: { reason: "rate_limit" } });
+    return NextResponse.json(
+      { error: "Muitas tentativas. Tente novamente em alguns minutos." },
+      { status: 429, headers: { "Retry-After": String(Math.ceil((rl.resetAt - Date.now()) / 1000)) } }
+    );
+  }
+
   try {
     const body = await request.json();
 
@@ -34,7 +48,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, email, subject, message, budget, projectType } = parsed.data;
+    const { name, email, subject, message, budget, projectType, website } = parsed.data;
+    try {
+      assertHuman(website);
+    } catch {
+      logAuditEvent({ action: "contact.submit", actor: ip, outcome: "blocked", metadata: { reason: "honeypot" } });
+      return NextResponse.json({ success: true, id: "ignored" }, { status: 200 });
+    }
 
     const { data, error } = await resend.emails.send({
       from: "Portfólio <onboarding@resend.dev>",
@@ -85,7 +105,7 @@ export async function POST(request: NextRequest) {
             
             <div style="text-align: center; padding-top: 16px; border-top: 1px solid #eee;">
               <p style="color: #999; font-size: 12px; margin: 0;">
-                Enviado através do formulário de contato do portfólio
+                Enviado através do formulário de contato do portfólio. Consentimento de privacidade registrado no envio.
               </p>
             </div>
           </div>
@@ -95,21 +115,25 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("Erro ao enviar email:", error);
+      logAuditEvent({ action: "contact.submit", actor: ip, outcome: "failure", metadata: { reason: "provider_error" } });
       return NextResponse.json(
         { error: "Falha ao enviar email" },
         { status: 500 }
       );
     }
 
+    logAuditEvent({ action: "contact.submit", actor: ip, outcome: "success", metadata: { hasProjectType: !!projectType, hasBudget: !!budget } });
     return NextResponse.json(
       { success: true, id: data?.id },
       { status: 200 }
     );
   } catch (err) {
     console.error("Erro interno:", err);
+    logAuditEvent({ action: "contact.submit", actor: ip, outcome: "failure", metadata: { reason: "internal_error" } });
     return NextResponse.json(
       { error: "Erro interno do servidor" },
       { status: 500 }
     );
   }
 }
+

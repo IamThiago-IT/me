@@ -1,47 +1,61 @@
 {
-  "version": 1,
   "skills": {
+    "lgpd": {
+      "commit": "ff60e51ce980e93bd113516e9cde4e926e57f108",
+      "computedHash": "afbfd12da7fc587cd63ac4246d11c93e4b2eda8244a86563fedac970be7d52b2",
+      "skillPath": "plugins/lgpd/skills/lgpd/SKILL.md",
+      "source": "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+      "sourceType": "github"
+    },
     "prisma-cli": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "7764d2428cf3b4be4312ffc34f028d482006db07f8e905735e640157422bdfd7",
       "skillPath": "prisma-cli/SKILL.md",
-      "computedHash": "f91df0be8d0ac0f12c5402b5c53da12a31b284e5501dba027086bb12db879903"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-client-api": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "d8a3227ace4004ff337ac13ec51e52b115d7bb8482baae7d3b750fff90e0bd50",
       "skillPath": "prisma-client-api/SKILL.md",
-      "computedHash": "7825288518e0722b497de03367a1aee477fc61b0b488d456b9b6257294c005ae"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-database-setup": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "fb9519ac99b7ce3b66ec837eb68ad51ed8fc0d355b96fc2798bafc5d0fc3ba0b",
       "skillPath": "prisma-database-setup/SKILL.md",
-      "computedHash": "0d6f44ac34b1ed3f8ed2970ecf90483d0f658fd1d204458f62bfefa28f31b095"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-driver-adapter-implementation": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "79985d5239fe1b3e43c285f090e83ce0fb40ce867b738002782adac72a441fa2",
       "skillPath": "prisma-driver-adapter-implementation/SKILL.md",
-      "computedHash": "86034220752575ac0551aa3d579ed0bdfb90616000ae5703bf11e47b655ec7d1"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-postgres": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "1b08e9757cb80ac72de26ea4e9b6f8b7da8e4e28ebd84c59be873f1f7687efbc",
       "skillPath": "prisma-postgres/SKILL.md",
-      "computedHash": "fd8f16f26e2cce1dd3e8e7916dcddbffddf295003eba86141f53e9d2d9d2bc0c"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-postgres-setup": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "0d47ae66f7928080006bded2d89f01bda12857f861af74376133208a38c69685",
       "skillPath": "prisma-postgres-setup/SKILL.md",
-      "computedHash": "c89d3aa91285d8e4964fcaa5238c99a3d3c20b617e032e731cf632330a85a5a6"
+      "source": "prisma/skills",
+      "sourceType": "github"
     },
     "prisma-upgrade-v7": {
-      "source": "prisma/skills",
-      "sourceType": "github",
+      "computedHash": "b676e34b48520495e2a58c39290ea33dd54c7c9335660b33d18c1c2710208ba1",
       "skillPath": "prisma-upgrade-v7/SKILL.md",
-      "computedHash": "075d1fc3156d5593c3e9a559ebb07f82a2991db07125ff9df16ad90270f5c584"
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

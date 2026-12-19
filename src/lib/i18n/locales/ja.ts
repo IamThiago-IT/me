@@ -154,6 +154,16 @@ const ja = {
 		sendFeedback: "フィードバックを送る",
 	},
 
+	// Products
+	products: {
+		title: "商品",
+		description: "価格と詳細を含む、私の商品です。",
+		empty: "まだ商品がありません。",
+		viewProduct: "商品を見る",
+		loadError: "商品を読み込めませんでした。",
+		retry: "再試行",
+	},
+
 	// Services
 	services: {
 		title: "サービス",
@@ -290,6 +300,20 @@ const ja = {
 		getInTouch: "お問い合わせ",
 	},
 
+	errorPage: {
+		title: "問題が発生しました",
+		subtitle: "予期しないエラーが発生しました",
+		description:
+			"ご安心ください。もう一度試すか、安全なページに戻ることができます。",
+		tryAgain: "もう一度試す",
+		backHome: "ホームに戻る",
+		contact: "お問い合わせ",
+		errorCode: "エラーコード",
+		details: "技術的な詳細",
+		persistentHint:
+			"問題が続く場合は、お知らせください。確認します。",
+	},
+
 	// Papers
 	papers: {
 		title: "学術論文",
@@ -330,6 +354,14 @@ const ja = {
 		setup: "セットアップ",
 		papers: "論文",
 		payments: "お支払い",
+		products: "商品",
+		events: "イベント",
+		changelog: "変更履歴",
+		certificates: "証明書",
+		design: "デザイン",
+		privacy: "プライバシーポリシー",
+		proposal: "提案を送る",
+		inviteMe: "イベントに招待する",
 	},
 
 	// Timeline

@@ -163,6 +163,16 @@ const ptBR = {
 		sendFeedback: "Enviar Feedback",
 	},
 
+	// Products
+	products: {
+		title: "Produtos",
+		description: "Meus produtos, com preço e detalhes.",
+		empty: "Nenhum produto por enquanto.",
+		viewProduct: "Ver produto",
+		loadError: "Não foi possível carregar os produtos.",
+		retry: "Tentar novamente",
+	},
+
 	// Services
 	services: {
 		title: "Serviços",
@@ -313,6 +323,20 @@ const ptBR = {
 		getInTouch: "Entrar em Contato",
 	},
 
+	errorPage: {
+		title: "Algo deu errado",
+		subtitle: "Ocorreu um erro inesperado",
+		description:
+			"Não se preocupe — isso acontece. Você pode tentar novamente ou voltar para um lugar seguro.",
+		tryAgain: "Tentar novamente",
+		backHome: "Voltar para a Home",
+		contact: "Entrar em contato",
+		errorCode: "Código do erro",
+		details: "Detalhes técnicos",
+		persistentHint:
+			"Se o problema continuar, me avise e eu vou dar um jeito nisso.",
+	},
+
 	// Papers
 	papers: {
 		title: "Artigos Científicos",
@@ -353,6 +377,14 @@ const ptBR = {
 		setup: "Setup",
 		papers: "Artigos Científicos",
 		payments: "Pagamentos",
+		products: "Produtos",
+		events: "Eventos",
+		changelog: "Changelog",
+		certificates: "Certificados",
+		design: "Design",
+		privacy: "Privacidade",
+		proposal: "Enviar Proposta",
+		inviteMe: "Me Convide para um Evento",
 	},
 
 	// Timeline

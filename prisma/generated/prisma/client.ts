@@ -117,6 +117,11 @@ export type Language = Prisma.LanguageModel
  */
 export type CoverLetter = Prisma.CoverLetterModel
 /**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
  * Model FeaturedProject
  * 
  */

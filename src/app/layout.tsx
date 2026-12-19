@@ -1,5 +1,6 @@
 import { CommandDialogDemo } from "@/components/CommandDialogDemo";
 import { Navbar } from "@/components/Navbar";
+import { SeasonalAtmosphere } from "@/components/seasonal";
 import { I18nProvider } from "@/lib/i18n";
 import {
 	buildThemeCss,
@@ -8,16 +9,28 @@ import {
 	themeConfig,
 } from "@/lib/themes";
 import { ThemeProvider } from "next-themes";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { cookies } from "next/headers";
 import type React from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-geist-sans" });
+const spaceGrotesk = Space_Grotesk({
+	subsets: ["latin"],
+	variable: "--font-display",
+	weight: ["600", "700"],
+	display: "swap",
+});
+const ibmPlexSans = IBM_Plex_Sans({
+	subsets: ["latin"],
+	variable: "--font-geist-sans",
+	weight: ["400", "500"],
+	display: "swap",
+});
 const jetbrainsMono = JetBrains_Mono({
 	subsets: ["latin"],
 	variable: "--font-geist-mono",
+	display: "swap",
 });
 
 export const metadata = {
@@ -46,15 +59,13 @@ export default async function Layout({
 		<html
 			lang="pt-BR"
 			suppressHydrationWarning
-			className="custom-scrollbar"
+			className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable} custom-scrollbar`}
 			data-theme={resolvedTheme.theme.id}
 		>
 			<head>
 				<style dangerouslySetInnerHTML={{ __html: themeCss }} />
 			</head>
-			<body
-				className={`${inter.className} ${jetbrainsMono.variable} custom-scrollbar`}
-			>
+			<body className={`${ibmPlexSans.className} custom-scrollbar`}>
 				<I18nProvider>
 					<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
 						<Navbar />
@@ -72,6 +83,7 @@ export default async function Layout({
 							}}
 						/>
 						<CommandDialogDemo />
+						<SeasonalAtmosphere effect={resolvedTheme.theme.effect} />
 					</ThemeProvider>
 				</I18nProvider>
 			</body>

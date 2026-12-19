@@ -9,17 +9,15 @@ export default function TimelinePage() {
   const { t } = useI18n()
 
   return (
-    <div className="flex flex-col h-auto md:h-[calc(100vh-7rem)] max-w-5xl mx-auto">
+    <div className="mx-auto w-full max-w-5xl">
       <Link
         href="/about"
-        className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors mb-3 sm:mb-4 shrink-0"
+        className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-sm mb-4"
       >
-        <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+        <ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
         {t.about.backToAbout}
       </Link>
-      <div className="flex-1 overflow-y-auto min-h-0 pr-1 ">
-        <TimelineSection />
-      </div>
+      <TimelineSection />
     </div>
   )
 }

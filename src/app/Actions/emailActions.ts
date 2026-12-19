@@ -1,6 +1,9 @@
 "use server";
 
 import { resend } from "@/lib/resend";
+import { logAuditEvent } from "@/lib/security/audit";
+import { assertHuman, checkRateLimit, getClientIpFromHeaders } from "@/lib/security/rate-limit";
+import { headers } from "next/headers";
 import { z } from "zod";
 
 function escapeHtml(str: string): string {
@@ -21,16 +24,11 @@ const proposalSchema = z.object({
   message: z.string().min(1, "Mensagem é obrigatória").max(5000),
   projectType: z.string().max(200).optional(),
   budget: z.string().max(200).optional(),
+  privacyConsent: z.boolean().refine((v) => v === true, { message: "É necessário aceitar a Política de Privacidade." }),
+  website: z.string().max(0).optional(),
 });
 
-interface SendProposalEmailInput {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  projectType?: string;
-  budget?: string;
-}
+type SendProposalEmailInput = z.infer<typeof proposalSchema>;
 
 export async function sendEmail(to: string, subject: string, body: string) {
   try {
@@ -54,12 +52,26 @@ export async function sendEmail(to: string, subject: string, body: string) {
 }
 
 export async function sendProposalEmail(input: SendProposalEmailInput) {
+  const h = await headers();
+  const ip = getClientIpFromHeaders(h);
+  const rl = checkRateLimit({ key: `proposal-action:${ip}`, limit: 5, windowMs: 10 * 60 * 1000 });
+  if (!rl.ok) {
+    logAuditEvent({ action: "contact.submit_action", actor: ip, outcome: "blocked", metadata: { reason: "rate_limit" } });
+    return { success: false, error: "Muitas tentativas. Tente novamente em alguns minutos." };
+  }
+
   const parsed = proposalSchema.safeParse(input);
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message };
   }
 
-  const { name, email, subject, message, projectType, budget } = parsed.data;
+  const { name, email, subject, message, projectType, budget, website } = parsed.data;
+  try {
+    assertHuman(website);
+  } catch {
+    logAuditEvent({ action: "contact.submit_action", actor: ip, outcome: "blocked", metadata: { reason: "honeypot" } });
+    return { success: true, id: "ignored" };
+  }
 
   try {
     const { data, error } = await resend.emails.send({
@@ -88,7 +100,7 @@ export async function sendProposalEmail(input: SendProposalEmailInput) {
               <p style="color: #555; line-height: 1.6; margin: 0; white-space: pre-wrap;">${escapeHtml(message)}</p>
             </div>
             <div style="text-align: center; padding-top: 16px; border-top: 1px solid #eee;">
-              <p style="color: #999; font-size: 12px; margin: 0;">Enviado através do formulário de contato do portfólio</p>
+              <p style="color: #999; font-size: 12px; margin: 0;">Enviado através do formulário de contato do portfólio. Consentimento de privacidade registrado no envio.</p>
             </div>
           </div>
         </div>
@@ -97,12 +109,16 @@ export async function sendProposalEmail(input: SendProposalEmailInput) {
 
     if (error) {
       console.error("Erro ao enviar email via Resend:", error);
+      logAuditEvent({ action: "contact.submit_action", actor: ip, outcome: "failure", metadata: { reason: "provider_error" } });
       return { success: false, error: "Falha ao enviar o email. Tente novamente." };
     }
 
+    logAuditEvent({ action: "contact.submit_action", actor: ip, outcome: "success", metadata: { hasProjectType: !!projectType, hasBudget: !!budget } });
     return { success: true, id: data?.id };
   } catch (err) {
     console.error("Erro interno ao enviar email:", err);
+    logAuditEvent({ action: "contact.submit_action", actor: ip, outcome: "failure", metadata: { reason: "internal_error" } });
     return { success: false, error: "Erro interno. Tente novamente mais tarde." };
   }
 }
+
